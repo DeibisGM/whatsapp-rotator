@@ -1,9 +1,9 @@
 // Redirige a uno de los números de WhatsApp (Costa Rica, +506), al azar en cada visita.
-// EDITA ESTA LISTA con los números reales: código de país 506 + 8 dígitos, sin "+" ni espacios.
+// Números de prueba (canales públicos de empresas). Formato: 506 + 8 dígitos, sin "+".
 const NUMBERS = [
-  "50600000001", // PLACEHOLDER 1
-  "50600000002", // PLACEHOLDER 2
-  "50600000003", // PLACEHOLDER 3
+  "50686397270", // Banco Nacional (asistente virtual)
+  "50687429595", // BAC Credomatic
+  "50670824980", // Samsung Costa Rica
 ];
 
 module.exports = (req, res) => {
