@@ -1,15 +1,13 @@
-// Redirige a uno de los números de WhatsApp, elegido al azar en cada visita.
-// Configura los números en Vercel: WHATSAPP_NUMBERS="51999111222,51999333444,51999555666"
-const DEFAULT_NUMBERS = ["51900000001", "51900000002", "51900000003"];
+// Redirige a uno de los números de WhatsApp (Costa Rica, +506), al azar en cada visita.
+// EDITA ESTA LISTA con los números reales: código de país 506 + 8 dígitos, sin "+" ni espacios.
+const NUMBERS = [
+  "50600000001", // PLACEHOLDER 1
+  "50600000002", // PLACEHOLDER 2
+  "50600000003", // PLACEHOLDER 3
+];
 
 module.exports = (req, res) => {
-  const fromEnv = (process.env.WHATSAPP_NUMBERS || "")
-    .split(",")
-    .map((n) => n.replace(/\D/g, ""))
-    .filter(Boolean);
-  const numbers = fromEnv.length ? fromEnv : DEFAULT_NUMBERS;
-
-  const number = numbers[Math.floor(Math.random() * numbers.length)];
+  const number = NUMBERS[Math.floor(Math.random() * NUMBERS.length)];
   const text = req.query && req.query.text ? `?text=${encodeURIComponent(req.query.text)}` : "";
 
   res.setHeader("Cache-Control", "no-store, max-age=0");
